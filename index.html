@@ -10,8 +10,8 @@
   <meta name="apple-mobile-web-app-title" content="Rummikub">
   <title>Rummikub Table</title>
   <link rel="stylesheet" href="./assets/app.css">
-  <meta name="app-version" content="0.41.118">
-  <meta name="app-built" content="2026-12-15 03:24">
+  <meta name="app-version" content="0.41.119">
+  <meta name="app-built" content="2026-12-16 19:06">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
   <link rel="icon" href="icons/icon-192.png">
@@ -110,11 +110,10 @@
           <button class="btn" id="btn-sort" data-i18n="game.sort" hidden>Sort</button>
           <button class="btn btn--primary btn--done" id="btn-done-arrange" hidden><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#ico-check"/></svg> <span class="lbl" data-i18n="common.done">Done</span></button>
         </div>
-        <!-- A finished round has no in-game action left, so this swaps in for #game-actions
-             (see syncRoundActions) and gives the table its two ways forward. -->
+        <!-- A finished round stays on the table so everyone can see the final board; the result
+             sheet (next round / ready / stats / new match) opens only from this button. -->
         <div class="actions actions--round" id="round-actions" hidden>
-          <button class="btn btn--primary" id="btn-next-round" data-i18n="game.nextRound">Next round</button>
-          <button class="btn btn--danger-ghost" id="btn-new-game" data-i18n="round.newGame">New match</button>
+          <button class="btn btn--primary btn--finished" id="btn-round-result" data-i18n="round.finishedBtn">Game finished</button>
         </div>
         <div class="toolbar">
           <!-- UIU-21: the table stone size, one tap to cycle Small/Medium/Large, persisted per
